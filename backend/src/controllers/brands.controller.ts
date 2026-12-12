@@ -40,4 +40,18 @@ export class BrandController {
       res.status(500).json({ message: "internal server error" })
     }
   }
+
+  public deleteBrand = async (req: Request, res: Response) => {
+    try {
+      const brand = await Brand.findByPk(Number(req.params.id))
+      if (!brand) {
+        return res.status(404).json({ message: "brand not found" })
+      }
+      await brand.destroy()
+      res.status(200).json({ message: "brand deleted" })
+    } catch (er) {
+      console.log("internal server error" + er)
+      res.status(500).json({ message: "internal server error" })
+    }
+  }
 }

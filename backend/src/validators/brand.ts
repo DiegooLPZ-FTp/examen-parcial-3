@@ -1,4 +1,4 @@
-import { body } from "express-validator"
+import { body, param } from "express-validator"
 
 export const createBrandValidator = [
     body("name")
@@ -10,3 +10,5 @@ export const createBrandValidator = [
         .trim()
         .notEmpty().withMessage("description is required"),
 ]
+
+export const brandIdValidator = param("id").isInt({ min: 1 }).withMessage("invalid brand id")
