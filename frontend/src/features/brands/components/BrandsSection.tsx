@@ -49,12 +49,12 @@ export function BrandsSection() {
   const slides = response?.brands.map(({ id, name, description }) => ({ id, title: name, description })) ?? []
 
   return (
-    <section aria-labelledby="brands-title" className="mt-12">
-      <h2 id="brands-title" className="mb-6 text-3xl font-bold tracking-tight">Marcas</h2>
+    <section aria-labelledby="brands-title" className="mt-8">
+      <h2 id="brands-title" className="mb-4 text-3xl font-bold underline">Marcas</h2>
 
       {isLoading && <Spinner label="Cargando marcas…" />}
       {!isLoading && hasError && (
-        <p role="alert" className="text-red-700">No se pudieron cargar las marcas.</p>
+        <p role="alert" className="text-red-600">No se pudieron cargar las marcas.</p>
       )}
       {!isLoading && !hasError && response && (
         response.brands.length > 0

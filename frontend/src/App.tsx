@@ -56,14 +56,14 @@ function App() {
   )) ?? []
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-white text-black font-serif">
       <Header />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">
-        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">Productos</h1>
+      <main className="w-full flex-1 p-4">
+        <h1 className="mb-4 text-3xl font-bold underline">Productos</h1>
 
         {isLoading && <Spinner label="Cargando productos…" />}
         {!isLoading && hasError && (
-          <p role="alert" className="text-red-700">No se pudieron cargar los productos.</p>
+          <p role="alert" className="text-red-600">No se pudieron cargar los productos.</p>
         )}
         {!isLoading && !hasError && response && (
           response.data.length > 0
